@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Source Serif 4', ui-serif, Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --color-navy: #0F2C59;
+    --color-navy-dark: #00173B;
+    --color-gold: #D4A017;
+    --color-gold-soft: #FFC641;
+    --color-surface: #FAF9FD;
+    --color-surface-alt: #F4F3F7;
+    --color-ink: #1A1B1F;
+    --color-muted: #44474F;
+    --color-line: #C4C6D0;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply bg-surface text-ink font-sans antialiased; }
+    h1, h2, h3, h4 { @apply font-serif text-navy-dark; }
+    a { @apply transition-colors duration-150; }
+}
+
+@layer components {
+    .container-page { @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8; }
+    .section-pad { @apply py-14 lg:py-20; }
+    .btn-primary { @apply inline-flex items-center gap-2 rounded-md bg-gold px-5 py-3 text-sm font-semibold text-navy-dark hover:bg-gold-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold; }
+    .btn-outline { @apply inline-flex items-center gap-2 rounded-md border border-white/70 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10; }
+    .eyebrow { @apply text-xs font-bold uppercase tracking-[0.2em] text-gold; }
+}
